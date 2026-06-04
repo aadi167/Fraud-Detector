@@ -1,0 +1,1 @@
+["amount", "txn_hour", "txn_day_of_week", "txn_hour_deviation", "amount_deviation_from_avg", "velocity_1hr", "velocity_24hr", "is_high_risk_category", "is_odd_hour", "is_international", "device_mismatch", "payment_method_encoded", "merchant_category_encoded"]
