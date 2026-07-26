@@ -98,10 +98,12 @@ with col_left:
                   "LOW": ""}
         return colors.get(val, "")
 
-    styled_df = df[["transaction_id", "user_id", "amount", "merchant_category",
-                     "fraud_probability", "risk_level", "latency_ms"]].style.applymap(
-        color_risk, subset=["risk_level"]
-    ).format({"amount": "₹{:,.2f}", "fraud_probability": "{:.3f}", "latency_ms": "{:.1f}ms"})
+    styler = df[["transaction_id", "user_id", "amount", "merchant_category",
+                 "fraud_probability", "risk_level", "latency_ms"]].style
+    map_func = getattr(styler, "map", getattr(styler, "applymap", None))
+    styled_df = map_func(color_risk, subset=["risk_level"]).format(
+        {"amount": "₹{:,.2f}", "fraud_probability": "{:.3f}", "latency_ms": "{:.1f}ms"}
+    )
 
     st.dataframe(styled_df, use_container_width=True, height=400)
 
