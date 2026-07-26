@@ -1,0 +1,23 @@
+# Streamlit Cloud & App Dependencies
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+shap
+joblib
+matplotlib
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic
+python-dotenv
+streamlit
+plotly
+requests
+httpx
+loguru
+imbalanced-learn
+faker
+python-multipart
